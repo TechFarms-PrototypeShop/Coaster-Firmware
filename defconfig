@@ -1,0 +1,30 @@
+-include $(BL_SDK_BASE)/examples/wifi/defconfig
+
+# These have been added by Sam:
+CONFIG_CONSOLE_UART_BAUDRATE = 115200
+CONFIG_WIFI_MAT              =y
+CONFIG_WIFI_MAT_FULL_COPY    =n
+CONFIG_NETBUS                =y
+CONFIG_NETIFD_NANO           =y
+CONFIG_WIFI_IPERF            =y
+# sdh lhal driver
+CONFIG_BSP_SDH_SD                   =y
+CONFIG_BSP_SDH_OSAL_POLLING_MODE    =n
+# CONFIG_BSP_SDH_LOG_LEVEL          =5
+CONFIG_FATFS                =y
+CONFIG_FATFS_SDH_SDCARD     =y
+
+
+CONFIG_CHERRYUSB =y
+CONFIG_CHERRYUSB_OSAL =freertos
+# USB Device configuration
+
+# Enable the CherryUSB device mode
+CONFIG_CHERRYUSB_DEVICE =y
+
+# ecm and rndis are supported only on some chips
+ifneq (,$(filter $(CHIP),bl702 bl616 bl616cl))
+    CONFIG_CHERRYUSB_DEVICE_CDC_RNDIS =y
+    # Enable the E-PHY support for USB Ethernet Class
+    CONFIG_BSP_ETH_PHY =y
+endif
