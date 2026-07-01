@@ -1,4 +1,4 @@
-# ILiner Demo Firmware
+# Coaster-Firmware
 This repo contains the demo firmware running on the ILiner.
 It outlines some the basic functions, but its up to the implementer how these functions are displayed to the user.
 
@@ -134,4 +134,3 @@ These are here for demo purposes and should be tweaked to the implementers desir
 The biggest of these are the following:
  * http_server.c - Mostly generated, if used, should be written for better browser support and clarity.
  * usbd_rndis_lwip.c - Mix of CherryUSB example and generated. The DHCP server should be tweaked to play nicely with the access point.
-# Coaster-Firmware
